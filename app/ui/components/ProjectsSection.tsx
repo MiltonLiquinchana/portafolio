@@ -1,3 +1,5 @@
+import CaseStudyButton, { type CaseStudyDetail } from "./CaseStudyModal";
+
 interface LinkDef {
     url: string;
     label: string;
@@ -9,6 +11,7 @@ interface Project {
     stack: string[];
     highlights: string[];
     type: string;
+    caseStudy: CaseStudyDetail;
     links?: LinkDef[];
     statusNote?: string;
 }
@@ -25,6 +28,17 @@ const PROJECTS: Project[] = [
             "Microservicios Spring Boot con procedimientos almacenados y triggers en MySQL",
             "CI/CD con Jenkins, Docker y Kubernetes (Minikube) mediante webhooks de GitHub",
         ],
+        caseStudy: {
+            context:
+                "Digitalizar el control de lecturas de medidores, facturación mensual y cobranza de agua potable, separando la interfaz web de los microservicios transaccionales.",
+            architecture: [
+                "Frontend en Next.js y Tailwind CSS con gestión de sesiones y roles protegida mediante Clerk.",
+                "Microservicios en Spring Boot conectados a MySQL con procedimientos almacenados y triggers para garantizar consistencia en facturación.",
+                "Pipeline automatizado con webhooks de GitHub hacia Jenkins, empaquetado en Docker y despliegue en Kubernetes (Minikube).",
+            ],
+            outcome:
+                "Demo frontend desplegada en Vercel y pipeline backend en desarrollo activo dentro de repositorio privado.",
+        },
         links: [{ url: "https://aqua-app-front-xi.vercel.app", label: "Ver demo" }],
         statusNote: "Repositorio privado de la organización",
     },
@@ -39,6 +53,17 @@ const PROJECTS: Project[] = [
             "Pruebas unitarias con Vitest y control de calidad con SonarQube",
             "Indexado con Knowledge Graph (Graphify)",
         ],
+        caseStudy: {
+            context:
+                "Diseñar un portafolio personal que sirva tanto de carta de presentación profesional como de referencia práctica de Clean Architecture en Next.js.",
+            architecture: [
+                "Separación estricta UI → ContactController → ContactService → ResendContactRepository con manejo centralizado de errores.",
+                "Diseño editorial asimétrico en 12 columnas con Fraunces + Plus Jakarta Sans, tokens SCSS y soporte completo de accesibilidad.",
+                "Verificación continua con Vitest, análisis estático en SonarQube y grafo de dependencias con Graphify.",
+            ],
+            outcome:
+                "En desarrollo activo y desplegado en Vercel con integración continua.",
+        },
         links: [
             { url: "https://portafolio-beige-mu-88.vercel.app", label: "Ver sitio" },
             { url: "https://github.com/MiltonLiquinchana/portafolio", label: "Ver en GitHub" },
@@ -55,6 +80,17 @@ const PROJECTS: Project[] = [
             "Soporte para arquitecturas en Next.js, Spring Boot y MySQL",
             "Proyecto Open Source en desarrollo activo bajo licencia MIT",
         ],
+        caseStudy: {
+            context:
+                "Estandarizar flujos de trabajo reproducibles para agentes de programación con IA en proyectos reales de Next.js, Spring Boot y MySQL.",
+            architecture: [
+                "Conjunto modular de skills, reglas de arquitectura y gates de calidad pre-commit.",
+                "Integración con análisis estático (SonarQube) y grafos de conocimiento locales para evitar lecturas innecesarias de contexto.",
+                "Distribución abierta bajo licencia MIT para adopción directa en repositorios locales.",
+            ],
+            outcome:
+                "Repositorio Open Source activo en GitHub utilizado para orquestar el desarrollo de este portafolio y proyectos asociados.",
+        },
         links: [{ url: "https://github.com/MiltonLiquinchana/dotagents-kit", label: "Ver en GitHub" }],
     },
 ];
@@ -187,7 +223,8 @@ export default function ProjectsSection() {
                     paddingTop: "1rem",
                 }}
             >
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "1.25rem" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1rem 1.25rem" }}>
+                    <CaseStudyButton project={project} />
                     {project.links?.map((link) => (
                         <a
                             key={link.url}

@@ -154,6 +154,7 @@ export default function Navbar() {
                 <nav
                     id="mobile-menu"
                     aria-label="Menú móvil"
+                    className="mobile-menu-panel"
                     style={{
                         backgroundColor: "var(--bg-surface)",
                         borderTop: "1px solid var(--border-subtle)",

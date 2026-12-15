@@ -31,10 +31,10 @@ interface Project {
 /** Lista de proyectos destacados a mostrar */
 const PROJECTS: Project[] = [
     {
-        title: "Aplicación Full Stack Personal",
-        type: "Proyecto Personal",
-        description: "Sistema web desarrollado en Next.js con Clean Architecture, Redux Toolkit para estado global y API de contacto integrada.",
-        stack: ["Next.js", "TypeScript", "Redux Toolkit", "SASS", "Vitest"],
+        title: "Portafolio Personal",
+        type: "En desarrollo activo",
+        description: "Sitio web desarrollado con Next.js y Tailwind CSS, desplegado en Vercel con Clean Architecture, Redux Toolkit y API de contacto integrada.",
+        stack: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Redux Toolkit", "SASS", "Vitest"],
         highlights: [
             "Arquitectura limpia por capas (UI, Controller, Service, Repository)",
             "Integración de pruebas unitarias y calidad con SonarQube",
@@ -42,21 +42,40 @@ const PROJECTS: Project[] = [
         ],
         accent: "#00d4b4",
         links: [
-            { url: "https://github.com/miltonliquinchana", label: "Ver en GitHub" }
+            { url: "https://portafolio-beige-mu-88.vercel.app", label: "Ver sitio" },
+            { url: "https://github.com/MiltonLiquinchana/portafolio", label: "Ver en GitHub" }
         ],
     },
     {
-        title: "Sistema de Gestión de Agua",
-        type: "Proyecto Empresarial",
-        description: "Plataforma para la gestión de lectura de medidores, facturación de servicios de agua y cobranza centralizada.",
-        stack: ["Spring Boot", "Next.js", "MySQL", "Docker", "Tailwind CSS"],
+        title: "AquaSanIsidro (Proyecto Full Stack)",
+        type: "En desarrollo · Repo Privado",
+        description: "Frontend con Next.js y Tailwind CSS, autenticación con Clerk y backend de microservicios en Spring Boot con MySQL (procedimientos almacenados y triggers).",
+        stack: ["Next.js", "Tailwind CSS", "Clerk", "Spring Boot", "MySQL", "Docker", "Kubernetes", "Jenkins"],
         highlights: [
-            "Flujo estricto de control de lectura e historial de medidores",
-            "Generación automática de facturas y reportes de recaudo",
-            "Manejo centralizado de excepciones con ExceptionHandler"
+            "Autenticación y gestión de sesiones integrada con Clerk",
+            "Microservicios Spring Boot con procedimientos almacenados y triggers en MySQL",
+            "CI/CD con Jenkins, Docker y Kubernetes (Minikube) mediante webhooks de GitHub"
         ],
         accent: "#3b82f6",
+        links: [
+            { url: "https://aqua-app-front-xi.vercel.app", label: "Ver demo" }
+        ],
         statusNote: "Repositorio privado de la organización"
+    },
+    {
+        title: "dotagents-kit",
+        type: "Open Source · Licencia MIT",
+        description: "Kit de herramientas para agentes de IA de programación, automatizando flujos de trabajo locales para proyectos en Next.js, Spring Boot y MySQL.",
+        stack: ["AI Agents", "Next.js", "Spring Boot", "MySQL", "MIT License"],
+        highlights: [
+            "Automatización de flujos de trabajo locales para desarrollo asistido por IA",
+            "Soporte para arquitecturas en Next.js, Spring Boot y MySQL",
+            "Proyecto Open Source en desarrollo activo bajo licencia MIT"
+        ],
+        accent: "#8b5cf6",
+        links: [
+            { url: "https://github.com/MiltonLiquinchana/dotagents-kit", label: "Ver en GitHub" }
+        ],
     }
 ];
 

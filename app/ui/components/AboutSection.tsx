@@ -16,7 +16,7 @@ interface HighlightItem {
 
 /** Métricas y aspectos destacados del perfil profesional */
 const HIGHLIGHTS: HighlightItem[] = [
-    { value: "2", label: "Experiencias laborales" },
+    { value: "2 años", label: "Experiencia en equipos remotos" },
     { value: "4+", label: "Áreas técnicas" },
     { value: "Intermedio", label: "Nivel de inglés" },
 ];
@@ -76,9 +76,9 @@ export default function AboutSection() {
                                     marginBottom: "1.25rem",
                                 }}
                             >
-                                Soy Tecnólogo Superior en Desarrollo de Software y desarrollador Full Stack,
-                                con experiencia en desarrollo web, APIs REST, microservicios y gestión de bases
-                                de datos. Estoy orientado a resultados y disponible para nuevas oportunidades.
+                                Soy Tecnólogo Superior en Desarrollo de Software y desarrollador web con
+                                2 años de experiencia en equipos remotos. Enfocado en frontend con React,
+                                Next.js y Tailwind CSS, con disponibilidad inmediata.
                             </p>
                             <p
                                 style={{
@@ -88,9 +88,9 @@ export default function AboutSection() {
                                     marginBottom: "1.25rem",
                                 }}
                             >
-                                He trabajado con Java, Spring Boot, Node.js y TypeScript, además de bases de datos
-                                SQL Server, MySQL, Oracle PL/SQL y DynamoDB. También implemento flujos de CI/CD
-                                con Docker, Kubernetes y Jenkins.
+                                En backend y nube he trabajado con Node.js (Express), TypeScript, Java y
+                                Spring Boot, además de bases de datos MySQL, SQL Server, Oracle PL/SQL y
+                                DynamoDB. También gestiono flujos de CI/CD con Docker, Kubernetes y Jenkins.
                             </p>
                             <p
                                 style={{
@@ -99,14 +99,14 @@ export default function AboutSection() {
                                     lineHeight: 1.8,
                                 }}
                             >
-                                Mi perfil incluye AWS, Serverless, desarrollo móvil y herramientas de desarrollo
-                                asistido por IA como{" "}
+                                Mi perfil incluye conversión de diseños de Figma a código, arquitectura
+                                Serverless en AWS (Lambda, SQS), autenticación con Clerk y desarrollo
+                                asistido por IA con{" "}
                                 <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>
-                                    Google Antigravity
+                                    Google Antigravity IDE
                                 </span>{" "}
                                 y{" "}
-                                <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>VS Code</span>,
-                                priorizando siempre la calidad del código y el impacto real en el producto.
+                                <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>VS Code</span>.
                             </p>
                         </ScrollReveal>
                     </div>
@@ -162,13 +162,13 @@ export default function AboutSection() {
                             {/* Etiquetas de valores profesionales */}
                             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
                                 {[
-                                    "Orientado a resultados",
-                                    "Clean Code",
-                                    "CI/CD",
+                                    "React & Next.js",
+                                    "Tailwind CSS",
+                                    "Figma a código",
                                     "Microservicios",
                                     "AWS & Serverless",
-                                    "Desarrollo móvil",
-                                    "Aprendizaje continuo",
+                                    "CI/CD",
+                                    "Disponibilidad inmediata",
                                 ].map((tag) => (
                                     <span key={tag} className="tech-badge">
                                         {tag}

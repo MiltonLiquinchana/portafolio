@@ -103,7 +103,7 @@ export default function HeroSection() {
                                 animation: "pulse-dot 2.5s ease-in-out infinite",
                             }}
                         />
-                        Disponible para proyectos
+                        Disponible — Disponibilidad inmediata
                     </div>
 
                     {/* Nombre del profesional */}
@@ -126,8 +126,8 @@ export default function HeroSection() {
                             animation: "hero-fade-in 0.8s ease-out 0.2s both",
                         }}
                     >
-                        <span className="gradient-text">Programador de Software</span>
-                        <span style={{ color: "var(--text-secondary)" }}> / Full Stack Developer</span>
+                        <span className="gradient-text">Desarrollador Frontend</span>
+                        <span style={{ color: "var(--text-secondary)" }}> / Full Stack</span>
                     </p>
 
                     {/* Propuesta de valor */}
@@ -141,8 +141,9 @@ export default function HeroSection() {
                             animation: "hero-fade-in 0.8s ease-out 0.3s both",
                         }}
                     >
-                        Desarrollo web full-stack con Java, Spring Boot, Node.js, React y Next.js,
-                        respaldado por microservicios, bases de datos y despliegues automatizados.
+                        Desarrollador web con 2 años de experiencia en equipos remotos (Node.js,
+                        Spring Boot y Figma a código). Enfocado en frontend con React, Next.js y
+                        Tailwind CSS.
                     </p>
 
                     {/* Botones de acción principales (CTA) */}
@@ -187,7 +188,7 @@ export default function HeroSection() {
                             />
                             <circle cx="7" cy="5" r="1.2" stroke="currentColor" strokeWidth="1.2" />
                         </svg>
-                        Cayambe, Ecuador
+                        Cayambe, Ecuador (Remoto)
                     </p>
                 </div>
             </div>

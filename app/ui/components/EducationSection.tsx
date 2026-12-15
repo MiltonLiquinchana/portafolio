@@ -50,22 +50,6 @@ const COURSES: CourseItem[] = [
         icon: "📦",
         accent: "#8b5cf6",
     },
-    {
-        type: "course",
-        title: "Mantenimiento de Computadores",
-        institution: "Americano Centro de Formación Profesional",
-        details: "Hardware y software · Diagnóstico y reparación",
-        icon: "🖥️",
-        accent: "#f59e0b",
-    },
-    {
-        type: "course",
-        title: "Instalaciones Eléctricas Residenciales",
-        institution: "Secap",
-        details: "Circuitos eléctricos · Normas de seguridad",
-        icon: "🔌",
-        accent: "#3b82f6",
-    },
 ];
 
 // =============================================================================

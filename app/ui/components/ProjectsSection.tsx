@@ -1,5 +1,3 @@
-"use client";
-
 import ScrollReveal from "./ScrollReveal";
 
 // =============================================================================
@@ -298,20 +296,8 @@ export default function ProjectsSection() {
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     aria-label={`Visitar ${link.label}`}
-                                                    style={{
-                                                        display: "inline-flex",
-                                                        alignItems: "center",
-                                                        gap: "0.4rem",
-                                                        fontSize: "0.85rem",
-                                                        fontWeight: 600,
-                                                        color: project.accent,
-                                                        textDecoration: "none",
-                                                        transition: "opacity 0.2s ease",
-                                                    }}
-                                                    onMouseOver={(e) => (e.currentTarget.style.opacity = "0.8")}
-                                                    onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
-                                                    onFocus={(e) => (e.currentTarget.style.opacity = "0.8")}
-                                                    onBlur={(e) => (e.currentTarget.style.opacity = "1")}
+                                                    className="project-link"
+                                                    style={{ color: project.accent }}
                                                 >
                                                     <ExternalLinkIcon />
                                                     {link.label}

@@ -63,6 +63,15 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    useEffect(() => {
+        if (!menuOpen) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setMenuOpen(false);
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [menuOpen]);
+
     /**
      * Función helper para cerrar el menú móvil al hacer clic en una opción
      */
@@ -113,7 +122,7 @@ export default function Navbar() {
                         flexShrink: 0,
                     }}
                 >
-                    <Image src="/logomflq.svg" alt="Logo" width={40} height={40} />
+                    <Image src="/logomflq.svg" alt="" width={40} height={40} priority />
                 </Link>
 
                 {/* Navegación Desktop */}
@@ -130,20 +139,7 @@ export default function Navbar() {
                         <Link
                             key={href}
                             href={href}
-                            style={{
-                                fontSize: "0.875rem",
-                                fontWeight: 500,
-                                color: "var(--text-secondary)",
-                                textDecoration: "none",
-                                transition: "color 0.2s ease",
-                                letterSpacing: "0.01em",
-                            }}
-                            onMouseEnter={(e) =>
-                                ((e.target as HTMLElement).style.color = "var(--text-primary)")
-                            }
-                            onMouseLeave={(e) =>
-                                ((e.target as HTMLElement).style.color = "var(--text-secondary)")
-                            }
+                            className="nav-link"
                         >
                             {label}
                         </Link>
@@ -208,6 +204,7 @@ export default function Navbar() {
                         display: "flex",
                         flexDirection: "column",
                         gap: "1.25rem",
+                        overscrollBehavior: "contain",
                     }}
                 >
                     {NAV_LINKS.map(({ href, label }) => (

@@ -89,9 +89,10 @@ export default function Footer() {
                     }}
                 >
                     Hecho con
-                    <span style={{ color: "#e53e3e" }} aria-label="amor">
+                    <span style={{ color: "#e53e3e" }} aria-hidden="true">
                         ♥
                     </span>
+                    <span className="sr-only">amor</span>
                     en Cayambe, Ecuador
                 </p>
             </div>

@@ -56,6 +56,9 @@ export default function ContactSection() {
     // Estado local de carga
     const [sending, setSending] = useState<boolean>(false);
 
+    // Errores de validación inline por campo
+    const [errors, setErrors] = useState<Partial<FormState>>({});
+
     /**
      * Referencia persistente al controlador de Contacto.
      * 
@@ -91,6 +94,9 @@ export default function ContactSection() {
             ...prevForm,
             [name]: value,
         }));
+        if (errors[name as keyof FormState]) {
+            setErrors((prev) => ({ ...prev, [name]: undefined }));
+        }
     };
 
     /**
@@ -110,10 +116,23 @@ export default function ContactSection() {
         }
 
         // Validación visual inmediata en cliente antes de realizar la petición HTTP
-        if (form.name === "" || form.email === "" || form.message === "") {
-            toast.error("Por favor, complete todos los campos", ERROR_TOAST_CONFIG);
+        const nextErrors: Partial<FormState> = {};
+        if (!form.name.trim()) nextErrors.name = "Ingresa tu nombre completo.";
+        if (!form.email.trim()) {
+            nextErrors.email = "Ingresa tu correo electrónico.";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+            nextErrors.email = "Ingresa un correo electrónico válido.";
+        }
+        if (!form.message.trim()) nextErrors.message = "Cuéntame brevemente sobre tu proyecto.";
+
+        if (Object.keys(nextErrors).length > 0) {
+            setErrors(nextErrors);
+            const firstInvalid = Object.keys(nextErrors)[0];
+            document.getElementById(`contact-${firstInvalid}`)?.focus();
+            toast.error("Por favor, revisa los campos marcados", ERROR_TOAST_CONFIG);
             return;
         }
+        setErrors({});
 
         // Activa el indicador visual de carga (loader / spinner)
         setSending(true);
@@ -257,8 +276,15 @@ export default function ContactSection() {
                                                 placeholder="Tu nombre completo"
                                                 value={form.name}
                                                 onChange={handleChange}
+                                                aria-invalid={Boolean(errors.name)}
+                                                aria-describedby={errors.name ? "contact-name-error" : undefined}
                                                 className="form-field"
                                             />
+                                            {errors.name && (
+                                                <p id="contact-name-error" role="alert" style={{ color: "#f87171", fontSize: "0.78rem", marginTop: "0.35rem" }}>
+                                                    {errors.name}
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Campo: Email */}
@@ -280,13 +306,22 @@ export default function ContactSection() {
                                                 id="contact-email"
                                                 name="email"
                                                 type="email"
+                                                inputMode="email"
+                                                spellCheck={false}
                                                 autoComplete="email"
                                                 required
                                                 placeholder="tu@email.com"
                                                 value={form.email}
                                                 onChange={handleChange}
+                                                aria-invalid={Boolean(errors.email)}
+                                                aria-describedby={errors.email ? "contact-email-error" : undefined}
                                                 className="form-field"
                                             />
+                                            {errors.email && (
+                                                <p id="contact-email-error" role="alert" style={{ color: "#f87171", fontSize: "0.78rem", marginTop: "0.35rem" }}>
+                                                    {errors.email}
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Campo: Mensaje */}
@@ -309,11 +344,18 @@ export default function ContactSection() {
                                                 name="message"
                                                 rows={5}
                                                 required
-                                                placeholder="Cuéntame sobre tu proyecto..."
+                                                placeholder="Cuéntame sobre tu proyecto…"
                                                 value={form.message}
                                                 onChange={handleChange}
+                                                aria-invalid={Boolean(errors.message)}
+                                                aria-describedby={errors.message ? "contact-message-error" : undefined}
                                                 className="form-field"
                                             />
+                                            {errors.message && (
+                                                <p id="contact-message-error" role="alert" style={{ color: "#f87171", fontSize: "0.78rem", marginTop: "0.35rem" }}>
+                                                    {errors.message}
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Botón de envío */}
@@ -340,7 +382,7 @@ export default function ContactSection() {
                                                             display: "inline-block",
                                                         }}
                                                     />
-                                                    <span>Enviando...</span>
+                                                    <span>Enviando…</span>
                                                 </>
                                             ) : (
                                                 "Enviar mensaje"

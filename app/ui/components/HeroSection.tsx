@@ -23,7 +23,7 @@ export default function HeroSection() {
             id="hero"
             aria-label="Presentación"
             style={{
-                minHeight: "100vh",
+                minHeight: "100dvh",
                 display: "flex",
                 alignItems: "center",
                 position: "relative",
@@ -35,6 +35,7 @@ export default function HeroSection() {
             <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
                 {/* Orbe color Teal */}
                 <div
+                    className="hero-animated"
                     style={{
                         position: "absolute",
                         top: "15%",
@@ -50,6 +51,7 @@ export default function HeroSection() {
                 />
                 {/* Orbe color Púrpura */}
                 <div
+                    className="hero-animated"
                     style={{
                         position: "absolute",
                         bottom: "10%",
@@ -81,6 +83,7 @@ export default function HeroSection() {
                 <div style={{ maxWidth: "780px" }}>
                     {/* Badge de disponibilidad */}
                     <div
+                        className="hero-animated"
                         style={{
                             display: "inline-flex",
                             alignItems: "center",
@@ -95,6 +98,7 @@ export default function HeroSection() {
                         }}
                     >
                         <span
+                            className="hero-animated"
                             style={{
                                 width: "8px",
                                 height: "8px",
@@ -212,6 +216,7 @@ export default function HeroSection() {
                     SCROLL
                 </span>
                 <div
+                    className="hero-animated"
                     style={{
                         width: "1px",
                         height: "40px",

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./ui/css/Global.css";
 
@@ -9,29 +9,35 @@ const inter = Inter({
     display: "swap",
 });
 
+export const viewport: Viewport = {
+    themeColor: "#0a0a0a",
+};
+
 /**
  * Metadatos globales de la aplicación para SEO y OpenGraph
  */
 export const metadata: Metadata = {
-    title: "Milton Liquinchana | Full Stack Developer",
+    title: "Milton Liquinchana | Desarrollador Frontend / Full Stack",
     description:
-        "Portafolio profesional de Milton Liquinchana — Full Stack Developer con experiencia en Java, Spring Boot, Node.js, React, Next.js, AWS y DevOps. Basado en Cayambe, Ecuador.",
+        "Portafolio profesional de Milton Liquinchana — Desarrollador Frontend / Full Stack con 2 años de experiencia en equipos remotos (React, Next.js, Tailwind CSS, Node.js, Spring Boot y AWS). Cayambe, Ecuador.",
     keywords: [
+        "Desarrollador Frontend",
         "Full Stack Developer",
         "Milton Liquinchana",
-        "Java",
-        "Spring Boot",
-        "Node.js",
         "React",
         "Next.js",
+        "Tailwind CSS",
+        "TypeScript",
+        "Node.js",
+        "Spring Boot",
         "AWS",
         "Ecuador",
     ],
-    authors: [{ name: "Milton Liquinchana", url: "mailto:mi100070n2019@outlook.com" }],
+    authors: [{ name: "Milton Liquinchana", url: "mailto:100070nfelipe@gmail.com" }],
     openGraph: {
-        title: "Milton Liquinchana | Full Stack Developer",
+        title: "Milton Liquinchana | Desarrollador Frontend / Full Stack",
         description:
-            "Full Stack Developer — Backend robusto, frontend moderno, CI/CD y buenas prácticas. Cayambe, Ecuador.",
+            "Desarrollador Frontend / Full Stack — React, Next.js, Tailwind CSS, Node.js, Spring Boot y CI/CD. Cayambe, Ecuador (Remoto).",
         type: "website",
         locale: "es_EC",
     },
@@ -52,9 +58,13 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="es" className={`${inter.variable} h-full`}>
-            <body className="min-h-full">{children}</body>
-            
+        <html lang="es" className={`${inter.variable} h-full`} style={{ colorScheme: "dark" }}>
+            <body className="min-h-full">
+                <a href="#main-content" className="skip-link">
+                    Saltar al contenido principal
+                </a>
+                {children}
+            </body>
         </html>
     );
 }

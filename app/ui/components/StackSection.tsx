@@ -1,33 +1,15 @@
-import ScrollReveal from "./ScrollReveal";
-
-// =============================================================================
-// TYPES & INTERFACES
-// =============================================================================
-
-/** Interface para definir una tecnología dentro de una categoría */
 interface TechItem {
-    name: string;   // Nombre de la tecnología o herramienta
-    icon?: string;  // Icono opcional
+    name: string;
 }
 
-/** Interface para agrupar tecnologías por categoría */
 interface TechGroup {
-    category: string;   // Nombre de la categoría (Backend, Frontend, DevOps, etc.)
-    color: string;      // Color de acento hexadecimal
-    icon: string;       // Emoji o icono descriptivo
-    items: TechItem[];  // Lista de tecnologías del grupo
+    category: string;
+    items: TechItem[];
 }
 
-// =============================================================================
-// CONSTANTS
-// =============================================================================
-
-/** Grupos de tecnologías clasificadas por especialidad */
 const TECH_GROUPS: TechGroup[] = [
     {
         category: "Frontend",
-        color: "#00d4b4",
-        icon: "🖥️",
         items: [
             { name: "React" },
             { name: "Next.js" },
@@ -42,8 +24,6 @@ const TECH_GROUPS: TechGroup[] = [
     },
     {
         category: "Backend",
-        color: "#f59e0b",
-        icon: "⚙️",
         items: [
             { name: "Node.js (Express)" },
             { name: "Spring Boot" },
@@ -54,8 +34,6 @@ const TECH_GROUPS: TechGroup[] = [
     },
     {
         category: "Bases de Datos",
-        color: "#3b82f6",
-        icon: "🗄️",
         items: [
             { name: "MySQL" },
             { name: "SQL Server" },
@@ -65,8 +43,6 @@ const TECH_GROUPS: TechGroup[] = [
     },
     {
         category: "Herramientas & Cloud",
-        color: "#8b5cf6",
-        icon: "☁️",
         items: [
             { name: "Git" },
             { name: "GitHub / GitLab" },
@@ -80,8 +56,6 @@ const TECH_GROUPS: TechGroup[] = [
     },
     {
         category: "Otros",
-        color: "#10b981",
-        icon: "✨",
         items: [
             { name: "Desarrollo móvil" },
             { name: "Clerk" },
@@ -92,21 +66,10 @@ const TECH_GROUPS: TechGroup[] = [
     },
 ];
 
-// =============================================================================
-// COMPONENT
-// =============================================================================
-
 /**
  * Componente StackSection
- * 
- * Muestra las tecnologías y herramientas dominadas, agrupadas por categorías.
- * 
- * CARACTERÍSTICAS:
- * - Organización Categórica: Presenta Backend, Frontend, DBs, DevOps y Cloud.
- * - Diseño Visual con Acentos: Tarjetas interactivas con colores distintivos por grupo.
- * - Animaciones: Integrado con `ScrollReveal` con retrasos progresivos.
- * 
- * @returns {JSX.Element} Sección descriptiva del stack tecnológico.
+ *
+ * Muestra las competencias técnicas organizadas en bloques limpios con filetes arquitectónicos.
  */
 export default function StackSection() {
     return (
@@ -116,90 +79,48 @@ export default function StackSection() {
             className="section-wrapper"
         >
             <div className="container">
-                {/* Encabezado de la sección */}
-                <ScrollReveal>
-                    <div style={{ textAlign: "center", marginBottom: "clamp(2.5rem, 6vw, 4rem)" }}>
-                        <p className="section-label" style={{ justifyContent: "center" }}>
-                            Stack Tecnológico
-                        </p>
-                        <h2 id="stack-heading" className="heading-lg">
-                            Herramientas con las que{" "}
-                            <span className="text-accent">construyo</span>
+                <div className="editorial-grid">
+                    <div className="editorial-rail">
+                        <p className="section-kicker">Habilidades</p>
+                        <h2 id="stack-heading" className="heading-lg" style={{ marginBottom: "1rem" }}>
+                            Stack técnico y herramientas
                         </h2>
+                        <p style={{ fontSize: "0.95rem", color: "var(--text-secondary)", lineHeight: 1.7 }}>
+                            Tecnologías utilizadas en producción para construir interfaces,
+                            servicios backend y despliegues automatizados.
+                        </p>
                     </div>
-                </ScrollReveal>
 
-                {/* Cuadrícula de categorías del stack */}
-                <div
-                    style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
-                        gap: "1.25rem",
-                    }}
-                >
-                    {TECH_GROUPS.map(({ category, color, icon, items }, groupIdx) => (
-                        <ScrollReveal key={category} delay={groupIdx * 60}>
-                            <article
-                                className="glass-card"
-                                style={{ padding: "1.75rem", height: "100%" }}
-                            >
-                                {/* Encabezado de la tarjeta de categoría */}
-                                <div
+                    <div className="editorial-main">
+                        <div
+                            style={{
+                                display: "grid",
+                                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                                gap: "2rem 2.5rem",
+                            }}
+                        >
+                            {TECH_GROUPS.map(({ category, items }) => (
+                                <article
+                                    key={category}
                                     style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        gap: "0.75rem",
-                                        marginBottom: "1.25rem",
+                                        borderTop: "2px solid var(--text-primary)",
+                                        paddingTop: "1.25rem",
                                     }}
                                 >
-                                    <div
-                                        aria-hidden="true"
-                                        style={{
-                                            width: "40px",
-                                            height: "40px",
-                                            borderRadius: "10px",
-                                            background: `${color}18`,
-                                            border: `1px solid ${color}30`,
-                                            display: "flex",
-                                            alignItems: "center",
-                                            justifyContent: "center",
-                                            fontSize: "1.2rem",
-                                            flexShrink: 0,
-                                        }}
-                                    >
-                                        {icon}
-                                    </div>
-                                    <h3
-                                        className="heading-sm"
-                                        style={{ fontSize: "0.95rem", color: "var(--text-primary)" }}
-                                    >
+                                    <h3 className="heading-sm" style={{ marginBottom: "1rem" }}>
                                         {category}
                                     </h3>
-                                </div>
-
-                                {/* Badges de tecnologías */}
-                                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                                    {items.map(({ name }) => (
-                                        <span
-                                            key={name}
-                                            style={{
-                                                display: "inline-block",
-                                                padding: "0.3rem 0.75rem",
-                                                fontSize: "0.8rem",
-                                                fontWeight: 500,
-                                                borderRadius: "6px",
-                                                background: `${color}10`,
-                                                color: color,
-                                                border: `1px solid ${color}25`,
-                                            }}
-                                        >
-                                            {name}
-                                        </span>
-                                    ))}
-                                </div>
-                            </article>
-                        </ScrollReveal>
-                    ))}
+                                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+                                        {items.map(({ name }) => (
+                                            <span key={name} className="tech-badge">
+                                                {name}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

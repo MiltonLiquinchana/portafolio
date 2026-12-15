@@ -1,16 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./ui/css/Global.css";
 
-// Configuración de la fuente Inter con subconjuntos y variable CSS
-const inter = Inter({
-    variable: "--font-inter",
+const fraunces = Fraunces({
+    variable: "--font-display",
+    subsets: ["latin"],
+    display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+    variable: "--font-sans",
     subsets: ["latin"],
     display: "swap",
 });
 
 export const viewport: Viewport = {
-    themeColor: "#0a0a0a",
+    themeColor: "#f6f7f9",
 };
 
 /**
@@ -45,12 +50,9 @@ export const metadata: Metadata = {
 
 /**
  * Componente RootLayout
- * 
+ *
  * Layout raíz que envuelve todas las páginas de la aplicación Next.js.
- * Configura la fuente global, idioma del documento y contenedores HTML base.
- * 
- * @param {Readonly<{ children: React.ReactNode }>} props - Hijos de la jerarquía de páginas
- * @returns {JSX.Element} Estructura HTML raíz.
+ * Configura las fuentes tipográficas editoriales, idioma y contenedor base.
  */
 export default function RootLayout({
     children,
@@ -58,7 +60,11 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="es" className={`${inter.variable} h-full`} style={{ colorScheme: "dark" }}>
+        <html
+            lang="es"
+            className={`${fraunces.variable} ${jakarta.variable} h-full`}
+            style={{ colorScheme: "light" }}
+        >
             <body className="min-h-full">
                 <a href="#main-content" className="skip-link">
                     Saltar al contenido principal
